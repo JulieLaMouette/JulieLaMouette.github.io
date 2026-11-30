@@ -1,0 +1,3 @@
+name=La Chouette
+name_en=The Owl
+price=12

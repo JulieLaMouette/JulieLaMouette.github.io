@@ -1,0 +1,3 @@
+name=Le trio
+name_en=Set of all three designs
+price=30

@@ -1,0 +1,3 @@
+name=Les Oiseaux exotiques
+name_en=Exotic Birds
+price=12

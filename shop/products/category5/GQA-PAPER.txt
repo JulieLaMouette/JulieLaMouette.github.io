@@ -1,0 +1,5 @@
+name=Le trio au choix
+name_en=Set of three
+price=20
+bundle=3
+bundle_unique=no

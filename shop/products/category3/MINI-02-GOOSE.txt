@@ -1,0 +1,3 @@
+name=Fière comme une oie
+name_en=Proud as a Goose
+price=6

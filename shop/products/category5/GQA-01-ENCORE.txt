@@ -1,0 +1,3 @@
+name=Encore un peu
+name_en=A Little Longer
+price=8

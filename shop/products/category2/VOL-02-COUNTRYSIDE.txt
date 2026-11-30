@@ -1,0 +1,3 @@
+name=L'Oiseau des campagnes
+name_en=The Countryside Bird
+price=12

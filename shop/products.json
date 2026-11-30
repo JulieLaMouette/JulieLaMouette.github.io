@@ -1,0 +1,150 @@
+{
+  "category1": [
+    {
+      "image": "products/category1/BLC-01-WADDLE.jpg",
+      "name": "The Waddle Club",
+      "price": 30
+    },
+    {
+      "image": "products/category1/BLC-02-GARDEN.jpg",
+      "name": "The Garden Club",
+      "price": 30
+    },
+    {
+      "image": "products/category1/BLC-03-DUO.jpg",
+      "name": "Le duo",
+      "name_en": "Both",
+      "price": 55
+    }
+  ],
+  "category2": [
+    {
+      "image": "products/category2/VOL-01-OWL.jpg",
+      "name": "La Chouette",
+      "name_en": "The Owl",
+      "price": 12
+    },
+    {
+      "image": "products/category2/VOL-02-COUNTRYSIDE.jpg",
+      "name": "L'Oiseau des campagnes",
+      "name_en": "The Countryside Bird",
+      "price": 12
+    },
+    {
+      "image": "products/category2/VOL-03-EXOTIC.jpg",
+      "name": "Les Oiseaux exotiques",
+      "name_en": "Exotic Birds",
+      "price": 12
+    },
+    {
+      "image": "products/category2/VOL-TRIO.jpg",
+      "name": "Le trio",
+      "name_en": "Set of all three designs",
+      "price": 30
+    }
+  ],
+  "category3": [
+    {
+      "image": "products/category3/MINI-01-DEPARTURE.jpg",
+      "name": "Le Grand Départ",
+      "name_en": "The Great Departure",
+      "price": 6
+    },
+    {
+      "image": "products/category3/MINI-02-GOOSE.jpg",
+      "name": "Fière comme une oie",
+      "name_en": "Proud as a Goose",
+      "price": 6
+    },
+    {
+      "image": "products/category3/MINI-03-PAS-DE-DEUX.jpg",
+      "name": "Un pas de deux",
+      "name_en": "A Pas de Deux",
+      "price": 6
+    },
+    {
+      "image": "products/category3/MINI-TRIO.jpg",
+      "name": "Le trio",
+      "name_en": "Set of all three designs",
+      "price": 15
+    }
+  ],
+  "category4": [
+    {
+      "image": "products/category4/PPSB-01-DANCE.jpg",
+      "name": "La Farandole du petit peuple",
+      "name_en": "The Little Folk's Dance",
+      "price": 10
+    },
+    {
+      "image": "products/category4/PPSB-02-TEA.jpg",
+      "name": "Une tasse de magie",
+      "name_en": "A Cup of Magic",
+      "price": 10
+    },
+    {
+      "image": "products/category4/PPSB-03-LOVERS.jpg",
+      "name": "Tendres sous-bois",
+      "name_en": "Woodland Tenderness",
+      "price": 10
+    },
+    {
+      "image": "products/category4/PPSB-TRIO.jpg",
+      "name": "Le trio",
+      "name_en": "Set of all three designs",
+      "price": 25
+    }
+  ],
+  "category5": [
+    {
+      "image": "products/category5/GQA-01-ENCORE.jpg",
+      "name": "Encore un peu",
+      "name_en": "A Little Longer",
+      "price": 8
+    },
+    {
+      "image": "products/category5/GQA-02-A-SOI.jpg",
+      "name": "À soi",
+      "name_en": "One's Own",
+      "price": 8
+    },
+    {
+      "image": "products/category5/GQA-03-A-FLEUR-DE-PEAU.jpg",
+      "name": "À fleur de peau",
+      "name_en": "Skin Deep",
+      "price": 8
+    },
+    {
+      "image": "products/category5/GQA-04-SANS-RETENUE.jpg",
+      "name": "Sans retenue",
+      "name_en": "Sans retenue",
+      "price": 8
+    },
+    {
+      "image": "products/category5/GQA-05-COMPLICES.jpg",
+      "name": "Sans retenue",
+      "name_en": "In Sync",
+      "price": 8
+    },
+    {
+      "image": "products/category5/GQA-06-JE-TE-VEUX.jpg",
+      "name": "Je te veux",
+      "name_en": "I Want You",
+      "price": 8
+    },
+    {
+      "image": "products/category5/GQA-COLLECTION.jpg",
+      "name": "La collection complète",
+      "name_en": "Complete collection",
+      "bundle_exclude": true,
+      "price": 38
+    },
+    {
+      "image": "products/category5/GQA-PAPER.jpg",
+      "name": "Le trio au choix",
+      "name_en": "Set of three",
+      "bundle": 3,
+      "price": 20
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Mouette vendeuse</title>
+  <link rel="stylesheet" href="style.css">
+  	<link rel="icon" href="./src/img/favicon.ico" type="image/x-icon">
+  <!-- Web3Forms hCaptcha helper -->
+  <script src="https://web3forms.com/client/script.js" async defer></script>
+  <script src="shop.js" defer></script>
+</head>
+<body>
+
+  <header class="banner">
+
+    <!-- Translations: French is the text inside the element, English is in data-en -->
+    <div class="topbar">
+      <button type="button" data-lang="fr" aria-label="Français">FR</button>
+      <button type="button" data-lang="en" aria-label="English">EN</button>
+    </div>
+
+    <h1>La Mouette vendeuse</h1>
+
+  </header>
+
+  <div class="tabs-bar">
+    <nav class="tabs" aria-label="Navigation">
+      <button type="button" data-tab="home"><img src="icons/home.svg" alt="" onerror="this.hidden=true"><span data-en="Home">Accueil</span></button>
+      <button type="button" data-tab="cat-1"><img src="icons/category1.svg" alt="" onerror="this.hidden=true"><span data-en="Prints">Prints</span></button>
+      <!-- <button type="button" data-tab="cat-2"><img src="icons/category2.svg" alt="" onerror="this.hidden=true"><span data-en="Category 2">La Volière</span></button>
+      <button type="button" data-tab="cat-3"><img src="icons/category3.svg" alt="" onerror="this.hidden=true"><span data-en="Category 3">Mini-prints</span></button> -->
+      <button type="button" data-tab="cart"><img src="icons/cart.svg" alt="" onerror="this.hidden=true"><span><span data-en="Cart">Panier</span> <span id="cart-count"></span></span></button>
+    </nav>
+  </div>
+
+  <main>
+    <section id="home" class="panel">
+
+
+      <!-- Bienvenue -->
+      <h2 data-en="Welcome to my little Christmas shop!">
+        Bienvenue dans ma petite boutique de Noël !
+      </h2>
+
+      <p data-en="For this festive season, I'm offering a selection of art prints and illustrations from my different creative worlds. All prints are carefully printed in my own studio.">
+        Pour cette fin d'année, je vous propose une sélection de prints et d'illustrations issus de mes différents univers. Toutes les impressions sont réalisées avec soin, directement dans mon atelier.
+      </p>
+
+
+      <!-- Dates -->
+      <h3 data-en="SHOP OPENING DATES">
+        DATES DE LA VENTE
+      </h3>
+
+      <p data-en="From December 1st to December 20th, 2026.">
+        Du 1er au 20 décembre 2026.
+      </p>
+
+
+      <!-- Comment commander -->
+      <h3 data-en="HOW TO ORDER?">
+        COMMENT COMMANDER ?
+      </h3>
+
+      <ol>
+        <li data-en="Browse the collections and select your favourite prints and quantities.">
+          Découvrez les collections et sélectionnez vos illustrations ainsi que les quantités souhaitées.</li>
+
+        <li data-en="Choose your preferred shipping or collection option.">
+          Choisissez votre mode de livraison ou de retrait.</li>
+
+        <li data-en="I will contact you by email to confirm your order and its total cost.">
+          Je vous contacterai par mail pour valider votre commande et vous communiquer le montant total.</li>
+
+        <li data-en="All payments must be made via PayPal. Your order will be prepared once payment has been received.">
+          Le règlement s'effectue exclusivement via PayPal. Votre commande sera préparée après réception du paiement.</li>
+      </ol>
+
+
+      <!-- LIVRAISON & RETRAIT -->
+      <h3 data-en="SHIPPING & COLLECTION">
+        LIVRAISON & RETRAIT
+      </h3>
+
+      <ul>
+        <li data-en="Free collection: at our studio in Lille, France, on December 12th and 13th, during our Christmas market.">
+          <b>Retrait à l'atelier - Gratuit :</b> à Lille, les 12 et 13 décembre, à l'occasion de notre marché de Noël.
+        </li>
+
+        <li data-en="Mondial Relay - €8: pick-up point delivery only, in France, Belgium and other eligible European countries.">
+          <b>Mondial Relay - 8 € :</b> livraison en point relais uniquement, en France, en Belgique et dans les autres pays européens desservis par ce service.
+        </li>
+
+        <li data-en="La Poste - €8: home delivery within mainland France.">
+          <b>La Poste - 8 € :</b> livraison à domicile en France métropolitaine.
+        </li>
+
+        <li data-en="La Poste International - From €12: home delivery, depending on the destination and shipping availability.">
+          <b>La Poste International - À partir de 12 € :</b> livraison à domicile, selon le pays de destination et sous réserve de faisabilité.
+        </li>
+
+      <p data-en="Shipping costs apply to your entire order, not to each individual print. The final total will be confirmed by email before payment.">
+        Les frais de port s'appliquent à l'ensemble de votre commande, et non à chaque illustration. Le montant total vous sera confirmé par mail avant le paiement.
+      </p>
+
+      </ul>
+
+
+      <!-- Livraisons de Noël -->
+      <h3 data-en="CHRISTMAS DELIVERY">
+        LIVRAISONS DE NOËL
+      </h3>
+
+      <p data-en="Orders placed before December 10th may arrive in time for Christmas. This date is provided as a guideline only, and delivery before Christmas cannot be guaranteed.">
+        Les commandes passées avant le 10 décembre ont une chance d'arriver avant Noël. Cette date est donnée à titre indicatif et aucun délai de réception ne peut être garanti.
+      </p>
+
+      <p data-en="The final orders will be shipped on December 21st and 22nd.">
+        Les derniers envois auront lieu les 21 et 22 décembre.
+      </p>
+
+      <p data-en="Thank you so much for your interest and for supporting my work!">
+        Merci beaucoup pour votre intérêt et votre soutien à mon travail !
+      </p>
+
+
+    </section>
+
+    <!-- data-category must match a folder name inside /products -->
+    <!-- Birds lover's club -->
+    <section id="cat-1" class="panel" data-category="category1" hidden>
+
+      <h2 data-en="Birds Lover's Club">Birds Lover's Club</h2>
+      <h4 data-en="Limited edition">Édition limitée</h4>
+      <h4 data-en="Size: 28 x 40 cm">Format : 28 x 40 cm</h4>
+      <h4 data-en="Paper: Fine Art Velvet">Papier : Fine Art Velvet</h4>
+
+      <p data-en="A collection dedicated to little bird clubs. Printed in my studio on Fine Art Velvet paper, each print is individually numbered and limited to 50 copies per design.">
+        Une collection dédiée aux petits clubs d'oiseaux. Imprimés dans mon atelier sur papier Fine Art Velvet, les tirages sont numérotés et limités à 50 exemplaires par illustration.
+      </p>
+
+      <div class="grid"></div>
+
+    </section>
+
+    <!-- La volière -->
+    <section id="cat-1" class="panel" data-category="category2" hidden>
+
+      <h2 data-en="La Volière">La Volière</h2>
+      <h4 data-en="Fundraising collection">Collection solidaire</h4>
+      <h4 data-en="Size: 21 x 29.7 cm">Format : 21 x 29,7 cm</h4>
+      <h4 data-en="Paper: Fine Art Velvet">Papier : Fine Art Velvet</h4>
+
+      <p data-en="Three illustrations celebrating La Volière, our artist-run studio. The profits from this collection will help us furnish our shared workspace.">
+        Trois illustrations à l'effigie de La Volière, notre atelier associatif d'artistes. Les bénéfices de cette collection contribueront à l'aménagement de notre atelier.
+      </p>
+
+      <div class="grid"></div>
+
+    </section>
+
+    <!-- Mini-prints -->
+    <section id="cat-1" class="panel" data-category="category3" hidden>
+
+      <h2 data-en="Mini-prints">Mini-prints</h2>
+      <h4 data-en="Small prints, big colours!">Petits formats, grandes couleurs !</h4>
+      <h4 data-en="Size: 10 x 15 cm">Format : 10 x 15 cm</h4>
+
+      <p data-en="Little illustrations to gift, collect or brighten up your home. For this first release, birds are in the spotlight!">
+        De petites illustrations à offrir, à collectionner ou à glisser un peu partout chez soi. Pour cette première sélection, les oiseaux sont à l'honneur !
+      </p>
+
+      <p data-en="Printed to order in my studio on premium Fine Art paper, with a beautiful velvety texture and vibrant colours.">
+        Imprimés à la demande dans mon atelier sur un papier Fine Art de qualité supérieure, au toucher velouté et aux couleurs éclatantes. 
+      </p>
+
+      <div class="grid"></div>
+
+    </section>
+
+    <!-- Champignons -->
+    <section id="cat-1" class="panel" data-category="category4" hidden>
+
+      <h2 data-en="The Little Woodland Folk">Le Petit Peuple des Sous-Bois</h2>
+      <h4 data-en="Size: A5 14.8 x 21 cm">Format : A5 14.8 x 21 cm</h4>
+
+      <p data-en="Little windows into the magical world of the woodland floor, nestled among moss and ferns. Discover the enchanted creatures who live there, their adventures, rituals and tender moments.">
+        De petites fenêtres ouvertes sur le monde merveilleux des sous-bois, niché au creux des mousses et des fougères. On y découvre un petit peuple de créatures enchantées, leurs aventures, leurs rituels et leurs moments de tendresse.
+      </p>
+
+      <p data-en="Each illustration is printed to order in my studio and embellished by hand with delicate golden details, making every print slightly unique.">
+        Chaque illustration est imprimée à la demande dans mon atelier, puis rehaussée à la main de petits détails dorés qui rendent chaque tirage légèrement unique.
+      </p>
+
+      <div class="grid"></div>
+
+    </section>
+
+    <!-- Les gens qui s'aiment -->
+    <section id="cat-1" class="panel" data-category="category5" hidden>
+
+      <h2 data-en="People Who Love Each Other">Les gens qui s'aiment</h2>
+      <h4 data-en="Size: 13 x 18 cm">Format : 13 x 18 cm</h4>
+      <h4 data-en="Paper: Textured watercolour paper - 310 g/m²">Papier : Papier aquarelle texturé - 310 g/m²</h4>
+
+      <p data-en="People Who Love Each Other explores the many facets of intimacy: tenderness, pleasure, connection and desire.">
+        Les gens qui s'aiment explore les multiples facettes de l'intimité : la tendresse, le plaisir, la complicité et le désir.
+      </p>
+
+      <p data-en="Glimpses into intimate moments, bodies freely meeting and discovering one another. A celebration of body diversity and of positive, consensual and unapologetic sexuality.">
+        Des fragments de vie intime, des corps qui se rencontrent et se découvrent librement. Une célébration de la diversité des corps et d'une sexualité positive, consentie et assumée.
+      </p>
+
+      <p data-en="Printed to order in my studio on thick, textured watercolour paper, adding depth and character to each print.">
+        Les illustrations sont imprimées à la demande dans mon atelier sur un papier épais au grain aquarelle, dont la texture apporte du relief et du caractère à chaque tirage.
+      </p>
+
+      <div class="grid"></div>
+
+    </section>
+
+
+
+    <section id="cart" class="panel" hidden>
+      <h2 data-en="Cart">Panier</h2>
+      <ul id="cart-items" class="cart-list"></ul>
+      <p id="cart-empty" data-en="Your cart is empty.">Votre panier est vide.</p>
+      <p id="cart-total" class="total"></p>
+
+      <form id="order-form">
+        <input type="hidden" name="access_key" value="b357b032-d240-4121-9844-d7e469a82ece">
+        <input type="hidden" name="subject" value="Nouvelle commande depuis le site">
+        <input type="hidden" name="from_name" value="Boutique en ligne">
+        <input type="hidden" name="order" id="order-field">
+        <input type="hidden" name="language" id="language-field">
+        <!-- Honeypot: bots fill it, humans never see it -->
+        <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
+
+        <label><span data-en="First name">Prénom</span> <input type="text" name="first_name" required autocomplete="given-name"></label>
+        <label><span data-en="Last name">Nom</span> <input type="text" name="last_name" required autocomplete="family-name"></label>
+        <label><span data-en="E-mail">E-mail</span> <input type="email" name="email" required autocomplete="email"></label>
+        <label><span data-en="Country">Pays</span> <input type="text" name="country" required autocomplete="country-name"></label>
+
+        <fieldset>
+          <legend data-en="Delivery">Livraison</legend>
+          <label class="choice"><input type="radio" name="delivery" value="Retrait sur place" data-mode="pickup" required> <span data-en="Pick-up on site">Retrait sur place</span></label>
+          <label class="choice"><input type="radio" name="delivery" value="Mondial Relay (point relais uniquement)" data-mode="relay"> <span data-en="Mondial Relay (pick-up point only)">Mondial Relay (point relais uniquement)</span></label>
+          <label class="choice"><input type="radio" name="delivery" value="La poste France" data-mode="post-fr"> <span data-en="La Poste France">La poste France</span></label>
+          <label class="choice"><input type="radio" name="delivery" value="La poste International" data-mode="post-int"> <span data-en="La Poste International">La poste International</span></label>
+        </fieldset>
+
+        <fieldset id="relay-fields" hidden disabled>
+          <legend data-en="Pick-up point">Point relais</legend>
+          <label><span data-en="Name and address of the pick-up point">Nom et adresse du point relais</span> <textarea name="relay_point" rows="3" required></textarea></label>
+          <label><span data-en="Phone number">Numéro de téléphone</span> <input type="tel" name="relay_phone" required autocomplete="tel"></label>
+        </fieldset>
+
+        <fieldset id="address-fields" hidden disabled>
+          <legend data-en="Delivery address">Adresse de livraison</legend>
+          <label><span data-en="Address">Adresse</span> <input type="text" name="address" required autocomplete="address-line1"></label>
+          <label><span data-en="Address line 2">Complément d'adresse</span> <input type="text" name="address_2" autocomplete="address-line2"></label>
+          <label><span data-en="Postal code">Code postal</span> <input type="text" name="postal_code" required autocomplete="postal-code"></label>
+          <label><span data-en="City">Ville</span> <input type="text" name="city" required autocomplete="address-level2"></label>
+          <label><span data-en="Country">Pays</span> <input type="text" name="delivery_country" required></label>
+        </fieldset>
+
+        <label><span data-en="How did you discover my work?">Comment avez-vous découvert mon travail ?</span>
+          <select name="discovery">
+            <option value="" data-en="Choose…">Choisir…</option>
+            <option value="Mon travail de tatouage" data-en="My tattoo work">Mon travail de tatouage</option>
+            <option value="Mon travail d'illustration" data-en="My illustration work">Mon travail d'illustration</option>
+            <option value="Les marchés et évènements" data-en="Markets and events">Les marchés et évènements</option>
+            <option value="Le bouche-à-oreille" data-en="Word of mouth">Le bouche-à-oreille</option>
+            <option value="Autre" data-en="Other">Autre</option>
+          </select>
+        </label>
+
+        <label><span data-en="Would you be interested in an online shop open all year round?">Seriez-vous intéressé·e par une boutique en ligne ouverte toute l'année ?</span>
+          <select name="interest_year_round_shop">
+            <option value="" data-en="Choose…">Choisir…</option>
+            <option value="Oui" data-en="Yes">Oui</option>
+            <option value="Peut-être" data-en="Maybe">Peut-être</option>
+            <option value="Non" data-en="No">Non</option>
+          </select>
+        </label>
+
+        <label><span data-en="What kinds of creations would you like to find in a future shop?">Quels types de créations aimeriez-vous retrouver dans une future boutique ?</span>
+          <textarea name="future_creations" rows="3"></textarea>
+        </label>
+
+        <div class="h-captcha" data-captcha="true"></div>
+
+        <button type="submit" class="submit" data-en="Send the order">Envoyer la commande</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Bundle picker: opened by the "+" button of products flagged with bundle= -->
+  <dialog id="bundle-dialog">
+    <div class="bundle-box">
+      <h3 id="bundle-title"></h3>
+      <p id="bundle-hint"></p>
+      <div id="bundle-grid" class="grid"></div>
+      <p id="bundle-count" role="status"></p>
+      <div class="bundle-actions">
+        <button type="button" id="bundle-cancel" data-en="Cancel">Annuler</button>
+        <button type="button" id="bundle-confirm" data-en="Add to cart" disabled>Ajouter au panier</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="lightbox"><img alt=""></dialog>
+</body>
+</html>

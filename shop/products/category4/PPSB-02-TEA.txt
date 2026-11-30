@@ -1,0 +1,3 @@
+name=Une tasse de magie 
+name_en=A Cup of Magic
+price=10

@@ -1,0 +1,3 @@
+name=Je te veux
+name_en=I Want You
+price=8

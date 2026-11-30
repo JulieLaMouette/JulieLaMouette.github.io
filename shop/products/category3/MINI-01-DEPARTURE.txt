@@ -1,0 +1,3 @@
+name=Le Grand Départ
+name_en=The Great Departure
+price=6

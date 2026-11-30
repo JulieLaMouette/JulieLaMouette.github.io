@@ -1,0 +1,4 @@
+name=La collection complète
+name_en=Complete collection
+price=38
+bundle_exclude=yes
