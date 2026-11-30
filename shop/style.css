@@ -90,16 +90,13 @@ main {
 }
 
 .banner-img
-{ 
+{
   display: block;
-  margin: auto;
-  width: 30rem;
-  max-width: 90%;
-  margin-top: 2rem;
-  margin-bottom: -5rem;
+  margin: 2rem auto -5rem auto;
+  width: min(30rem, 90vw);
+  height: auto;
   pointer-events: none;
 }
-
 
 h2 { 
   font-size: clamp(1.3rem, 4.5vw, 1.6rem); 
