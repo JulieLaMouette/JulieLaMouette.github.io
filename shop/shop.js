@@ -160,13 +160,19 @@ function renderCategory(section, products) {
     const thumb = document.createElement('button');
     thumb.type = 'button';
     thumb.className = 'thumb';
-    thumb.setAttribute('aria-label', `${text().enlarge} ${name}`);
+    // Clicking a bundle image opens the bundle picker instead of the enlarged image
+    thumb.setAttribute('aria-label', `${product.bundle ? text().addToCart : text().enlarge}: ${name}`);
+    if (product.bundle) thumb.style.cursor = 'pointer';
     const image = document.createElement('img');
     image.src = encodeURI(product.image);
     image.alt = name;
     image.loading = 'lazy';
     thumb.append(image);
     thumb.addEventListener('click', () => {
+      if (product.bundle) {
+        openBundleDialog(product, category);
+        return;
+      }
       lightboxImage.src = image.src;
       lightboxImage.alt = name;
       lightbox.showModal();
