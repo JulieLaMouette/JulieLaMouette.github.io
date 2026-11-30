@@ -25,7 +25,6 @@ body {
 .topbar {
   display: flex;
   justify-content: flex-end;
-  height: 0px;
   gap: .25rem;
   max-width: var(--column);
   margin: 0 auto;
@@ -43,6 +42,8 @@ body {
 .topbar button[aria-pressed="true"] { background: var(--checked); border-color: var(--accent); color: #fff; }
 
 .banner {
+  display: flex;
+  flex-direction: row;
   padding: clamp(1.5rem, 6vw, 2.5rem) 1rem;
   text-align: center;
   background: var(--accent);
