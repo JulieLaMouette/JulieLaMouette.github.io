@@ -94,6 +94,7 @@ main {
   display: block;
   margin: auto;
   width: 30rem;
+  max-width: 90%;
   margin-top: 2rem;
   margin-bottom: -5rem;
   pointer-events: none;
