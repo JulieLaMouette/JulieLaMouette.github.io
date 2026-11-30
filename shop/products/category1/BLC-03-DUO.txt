@@ -1,3 +1,4 @@
 name=Le duo
 name_en=Both
 price=55
+unavailable=yes

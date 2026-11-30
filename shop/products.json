@@ -14,6 +14,7 @@
       "image": "products/category1/BLC-03-DUO.jpg",
       "name": "Le duo",
       "name_en": "Both",
+      "unavailable": true,
       "price": 55
     }
   ],
@@ -118,6 +119,7 @@
       "image": "products/category5/GQA-04-SANS-RETENUE.jpg",
       "name": "Sans retenue",
       "name_en": "Sans retenue",
+      "unavailable": true,
       "price": 8
     },
     {

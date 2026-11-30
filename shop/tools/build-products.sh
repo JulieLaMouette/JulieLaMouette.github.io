@@ -6,6 +6,7 @@
 #   bundle=3               (optional, the customer picks 3 items of the same category)
 #   bundle_unique=yes      (optional, with bundle: each item can be picked only once)
 #   bundle_exclude=yes     (optional, this item cannot be picked inside a bundle)
+#   unavailable=yes        (optional, the item is shown as no longer available)
 #   price=24.50
 
 set -eu
@@ -36,6 +37,7 @@ read_meta() {
   meta_bundle=""
   meta_bundle_unique=""
   meta_bundle_exclude=""
+  meta_unavailable=""
   meta_price=""
   [ -f "$1" ] || return 0
 
@@ -55,6 +57,7 @@ read_meta() {
         bundle) meta_bundle="$value" ;;
         bundle_unique) meta_bundle_unique="$value" ;;
         bundle_exclude) meta_bundle_exclude="$value" ;;
+        unavailable) meta_unavailable="$value" ;;
         price) meta_price="$value" ;;
       esac
     fi
@@ -116,6 +119,9 @@ for category_dir in "$PRODUCTS_DIR"/*/; do
     fi
     case "$(printf '%s' "$meta_bundle_exclude" | tr '[:upper:]' '[:lower:]')" in
       yes|true|1|oui) items_json="$items_json      \"bundle_exclude\": true,"$'\n' ;;
+    esac
+    case "$(printf '%s' "$meta_unavailable" | tr '[:upper:]' '[:lower:]')" in
+      yes|true|1|oui) items_json="$items_json      \"unavailable\": true,"$'\n' ;;
     esac
     items_json="$items_json      \"price\": $(format_price "$meta_price")"$'\n'
     items_json="$items_json    }"

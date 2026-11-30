@@ -11,6 +11,7 @@ const STRINGS = {
     addOne: 'Ajouter un',
     total: 'Total',
     noProducts: 'Aucun produit pour le moment.',
+    unavailable: 'Plus disponible',
     loadError: 'Impossible de charger les produits.',
     emptyCart: 'Ajoutez au moins un produit au panier avant d\'envoyer la commande.',
     sending: 'Envoi en cours…',
@@ -27,6 +28,7 @@ const STRINGS = {
     addOne: 'Add one',
     total: 'Total',
     noProducts: 'No products yet.',
+    unavailable: 'No longer available',
     loadError: 'Could not load the products.',
     emptyCart: 'Add at least one product to the cart before sending the order.',
     sending: 'Sending…',
@@ -155,21 +157,22 @@ function renderCategory(section, products) {
   for (const product of products) {
     const name = productName(product);
     const card = document.createElement('article');
-    card.className = 'card';
+    card.className = product.unavailable ? 'card unavailable' : 'card';
 
     const thumb = document.createElement('button');
     thumb.type = 'button';
     thumb.className = 'thumb';
     // Clicking a bundle image opens the bundle picker instead of the enlarged image
-    thumb.setAttribute('aria-label', `${product.bundle ? text().addToCart : text().enlarge}: ${name}`);
-    if (product.bundle) thumb.style.cursor = 'pointer';
+    const opensBundlePicker = Boolean(product.bundle) && !product.unavailable;
+    thumb.setAttribute('aria-label', `${opensBundlePicker ? text().addToCart : text().enlarge}: ${name}`);
+    if (opensBundlePicker) thumb.style.cursor = 'pointer';
     const image = document.createElement('img');
     image.src = encodeURI(product.image);
     image.alt = name;
     image.loading = 'lazy';
     thumb.append(image);
     thumb.addEventListener('click', () => {
-      if (product.bundle) {
+      if (opensBundlePicker) {
         openBundleDialog(product, category);
         return;
       }
@@ -201,7 +204,15 @@ function renderCategory(section, products) {
       setTimeout(() => { addButton.textContent = '+'; }, 700);
     });
 
-    card.append(thumb, info, addButton);
+    card.append(thumb, info);
+    if (product.unavailable) {
+      const badge = document.createElement('span');
+      badge.className = 'sold-badge';
+      badge.textContent = text().unavailable;
+      card.append(badge);
+    } else {
+      card.append(addButton);
+    }
     grid.append(card);
   }
 }
@@ -219,8 +230,8 @@ function pickedTotal() {
 }
 
 function openBundleDialog(product, category) {
-  // Bundles cannot contain other bundles, and some items opt out with bundle_exclude
-  const candidates = (catalog[category] || []).filter((item) => !item.bundle && !item.bundle_exclude);
+  // Bundles cannot contain other bundles; items flagged bundle_exclude or unavailable are left out
+  const candidates = (catalog[category] || []).filter((item) => !item.bundle && !item.bundle_exclude && !item.unavailable);
   bundleSession = {
     product,
     candidates,
