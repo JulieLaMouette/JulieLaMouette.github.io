@@ -93,7 +93,7 @@ main {
 {
   display: block;
   margin: 2rem auto -5rem auto;
-  width: min(30rem, 90vw);
+  width: min(40rem, 100vw);
   height: auto;
   pointer-events: none;
 }
