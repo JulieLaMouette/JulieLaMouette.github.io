@@ -1,5 +1,5 @@
-name=Le trio au choix
-name_en=Set of three
+name=Les gens qui s'aiment - Le trio
+name_en=People Who Love Each Other - Trio
 price=20
 bundle=3
 bundle_unique=no

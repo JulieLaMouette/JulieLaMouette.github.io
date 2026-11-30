@@ -2,8 +2,8 @@
   --bg: #f7f9fb;
   --text: #222;
   --muted: #6b6b6b;
-  --accent: #4a89a8;
-  --checked: #ff902c;
+  --accent: #3147c3;
+  --checked: #ff8112;
   --line: #ddd8cf;
   --radius: 6px;
   --column: 64rem;
@@ -81,7 +81,24 @@ body {
 .tabs button[aria-selected="true"] { border-bottom-color: var(--accent); font-weight: 600; }
 button:focus-visible, .thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-main { max-width: var(--column); margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+main {
+   max-width: var(--column); 
+   margin: 0 auto; 
+   padding: 1.5rem 1rem 4rem; 
+   padding-top: 0;
+   margin-top: -2rem;
+}
+
+.banner-img
+{ 
+  display: block;
+  margin: auto;
+  width: 50%;
+  margin-top: 2rem;
+  margin-bottom: -5rem;
+  pointer-events: none;
+}
+
 
 h2 { 
   font-size: clamp(1.3rem, 4.5vw, 1.6rem); 
@@ -97,6 +114,11 @@ h3{
 h4{
     margin-top: 0rem;
     margin-bottom: 0rem;
+}
+
+p{
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
 }
 
 .grid {

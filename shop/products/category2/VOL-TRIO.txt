@@ -1,3 +1,3 @@
-name=Le trio
-name_en=Set of all three designs
+name=La Volière - Le trio
+name_en=La Volière - Trio
 price=30

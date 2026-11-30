@@ -1,3 +1,3 @@
-name=Le trio 
-name_en=Set of all three designs
+name=Le petit peuple - Le trio 
+name_en=The Little Folk's - Trio
 price=25

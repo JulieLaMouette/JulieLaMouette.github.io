@@ -38,8 +38,8 @@
     },
     {
       "image": "products/category2/VOL-TRIO.jpg",
-      "name": "Le trio",
-      "name_en": "Set of all three designs",
+      "name": "La Volière - Le trio",
+      "name_en": "La Volière - Trio",
       "price": 30
     }
   ],
@@ -64,8 +64,8 @@
     },
     {
       "image": "products/category3/MINI-TRIO.jpg",
-      "name": "Le trio",
-      "name_en": "Set of all three designs",
+      "name": "Mini-prints - Le trio",
+      "name_en": "Mini-prints - Trio",
       "price": 15
     }
   ],
@@ -90,8 +90,8 @@
     },
     {
       "image": "products/category4/PPSB-TRIO.jpg",
-      "name": "Le trio",
-      "name_en": "Set of all three designs",
+      "name": "Le petit peuple - Le trio",
+      "name_en": "The Little Folk's - Trio",
       "price": 25
     }
   ],
@@ -141,8 +141,8 @@
     },
     {
       "image": "products/category5/GQA-PAPER.jpg",
-      "name": "Le trio au choix",
-      "name_en": "Set of three",
+      "name": "Les gens qui s'aiment - Le trio",
+      "name_en": "People Who Love Each Other - Trio",
       "bundle": 3,
       "price": 20
     }
