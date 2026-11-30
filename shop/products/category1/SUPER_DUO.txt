@@ -1,4 +1,0 @@
-name=Le super duo
-name_en=Super Both
-price=155
-unavailable=yes

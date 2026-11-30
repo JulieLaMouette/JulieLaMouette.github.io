@@ -15,13 +15,6 @@
       "name": "Le duo",
       "name_en": "Both",
       "price": 55
-    },
-    {
-      "image": "products/category1/SUPER_DUO.jpg",
-      "name": "Le super duo",
-      "name_en": "Super Both",
-      "unavailable": true,
-      "price": 155
     }
   ],
   "category2": [
