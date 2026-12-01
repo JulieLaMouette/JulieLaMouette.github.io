@@ -33,7 +33,10 @@ const STRINGS = {
     sent: 'Commande envoyée ! Vous recevrez une réponse par e-mail / sur votre Paypal.',
     failed: 'L\'envoi a échoué. Vérifiez le captcha et réessayez.',
     bundleHint: (count, unique) => `Choisissez ${count} article${count > 1 ? 's' : ''}. ` +
-      (unique ? 'Chaque article ne peut être choisi qu\'une fois.' : 'Vous pouvez choisir plusieurs fois le même article.')
+      (unique ? 'Chaque article ne peut être choisi qu\'une fois.' : 'Vous pouvez choisir plusieurs fois le même article.'),
+    openMaps: 'Ouvrir dans Maps',
+    openAppleMaps: 'Ouvrir dans Plans',
+    openGoogleMaps: 'Ouvrir dans Google Maps'
   },
   en: {
     locale: 'en-IE',
@@ -56,7 +59,10 @@ const STRINGS = {
     sent: 'Order sent! You will receive a reply by e-mail / on your PayPal account.',
     failed: 'Sending failed. Check the captcha and try again.',
     bundleHint: (count, unique) => `Choose ${count} item${count > 1 ? 's' : ''}. ` +
-      (unique ? 'Each item can only be chosen once.' : 'You can choose the same item more than once.')
+      (unique ? 'Each item can only be chosen once.' : 'You can choose the same item more than once.'),
+    openMaps: 'Open in Maps',
+    openAppleMaps: 'Open in Apple Maps',
+    openGoogleMaps: 'Open in Google Maps'
   }
 };
 
@@ -71,6 +77,8 @@ const addressFields = document.getElementById('address-fields');
 const statusLine = document.getElementById('status');
 const bundleDialog = document.getElementById('bundle-dialog');
 const ordersNotice = document.getElementById('orders-closed');
+const mapsButton = document.getElementById('map-button');
+const addressElement = document.getElementById('address');
 
 let currentLanguage = detectLanguage();
 let catalog = null;
@@ -111,9 +119,10 @@ function setLanguage(language) {
   document.documentElement.lang = language;
 
   document.querySelectorAll('[data-en]').forEach((element) => {
-    // The French text is whatever was written in the HTML; keep it before the first swap
-    if (element.dataset.fr === undefined) element.dataset.fr = element.textContent;
-    element.textContent = element.dataset[language];
+    // The French text is whatever was written in the HTML; keep it before the first swap.
+    // innerHTML (not textContent) so that tags such as <br> survive; these texts are written by the shop owner
+    if (element.dataset.fr === undefined) element.dataset.fr = element.innerHTML;
+    element.innerHTML = element.dataset[language];
   });
   languageButtons.forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.lang === language));
@@ -122,11 +131,51 @@ function setLanguage(language) {
   setStatus('');
   renderCategories();
   renderCart();
+  renderMapsButton();
 }
 
 languageButtons.forEach((button) => {
   button.addEventListener('click', () => setLanguage(button.dataset.lang));
 });
+
+// ---------- Maps button ----------
+
+// Link and label for each platform; newTab is only needed for regular web links
+const MAPS_TARGETS = {
+  // The geo: scheme lets Android open the default maps app of the user
+  android: { labelKey: 'openMaps', url: (query) => `geo:0,0?q=${query}` },
+  ios: { labelKey: 'openAppleMaps', url: (query) => `https://maps.apple.com/?q=${query}` },
+  other: {
+    labelKey: 'openGoogleMaps',
+    url: (query) => `https://www.google.com/maps/search/?api=1&query=${query}`,
+    newTab: true
+  }
+};
+
+function detectMapsPlatform() {
+  const userAgent = navigator.userAgent;
+  if (/Android/i.test(userAgent)) return 'android';
+  // Recent iPads report themselves as a Mac, so touch support is checked too
+  const isIOS = /iPhone|iPad|iPod/i.test(userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  return isIOS ? 'ios' : 'other';
+}
+
+const mapsPlatform = detectMapsPlatform();
+
+function renderMapsButton() {
+  if (!mapsButton || !addressElement) 
+    return;
+  const target = MAPS_TARGETS[mapsPlatform];
+  const query = encodeURIComponent(addressElement.textContent.trim());
+
+  mapsButton.textContent = text()[target.labelKey];
+  mapsButton.href = target.url(query);
+  if (target.newTab) {
+    mapsButton.target = '_blank';
+    mapsButton.rel = 'noopener';
+  }
+}
 
 // ---------- Tabs ----------
 

@@ -51,6 +51,16 @@ body {
 }
 .banner h1 { margin: 0; font-size: clamp(1.5rem, 6vw, 2.25rem); font-weight: 600; }
 
+.map-button { 
+  padding: 1rem; 
+  border: 1px solid var(--line);
+  border-radius: var(--radius); 
+  background: var(--accent); 
+  color: #fff;
+  text-decoration: none;
+  display: inline-block;
+}
+
 /* Full-width bar, tabs aligned on the same column as the page content */
 .tabs-bar { border-bottom: 1px solid var(--line); background: #fff; }
 .tabs {
