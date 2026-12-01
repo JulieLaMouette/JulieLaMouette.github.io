@@ -1,3 +1,0 @@
-name=Test
-name_en=test
-price=55
