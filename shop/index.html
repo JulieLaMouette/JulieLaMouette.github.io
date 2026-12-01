@@ -209,6 +209,8 @@
       <p id="cart-empty" data-en="Your cart is empty.">Votre panier est vide.</p>
       <p id="cart-total" class="total"></p>
 
+      <p id="orders-closed" class="notice" role="alert" hidden data-en="The maximum number of orders for this month has been reached. Orders will reopen next month.">Le nombre maximum de commandes pour ce mois est atteint. Les commandes rouvriront le mois prochain.</p>
+
       <form id="order-form">
         <input type="hidden" name="access_key" value="b357b032-d240-4121-9844-d7e469a82ece">
         <input type="hidden" name="subject" value="Nouvelle commande depuis le site">
@@ -279,6 +281,8 @@
         <p data-en="Each order is processed manually, so it may take a few days to receive a response.">
           Chaque commande est traitée manuellement, la réponses peut prendre quelques jours.
         </p>
+
+        <div id="order-summary" class="order-summary" aria-live="polite"></div>
 
         <button type="submit" class="submit" data-en="Send the order">Envoyer la commande</button>
         <p id="status" role="status"></p>

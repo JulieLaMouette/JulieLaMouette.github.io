@@ -11,6 +11,12 @@
       "price": 30
     },
     {
+      "image": "products/category1/BLC-03-DUO test.jpg",
+      "name": "Test",
+      "name_en": "test",
+      "price": 55
+    },
+    {
       "image": "products/category1/BLC-03-DUO.jpg",
       "name": "Le duo",
       "name_en": "Both",
