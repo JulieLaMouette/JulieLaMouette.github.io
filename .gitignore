@@ -22,4 +22,17 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+*csproj
 Workspace/.autosave/
+
+Layout/Library/
+Layout/Temp
+Layout/Logs
+Layout/obj
+Layout/.vs
+
+Workspace/LaVoliere/Library/
+Workspace/LaVoliere/Temp
+Workspace/LaVoliere/Logs
+Workspace/LaVoliere/obj
+Workspace/LaVoliere/.vs
