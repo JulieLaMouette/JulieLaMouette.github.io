@@ -8,10 +8,10 @@
 }
 
 :root {
-	--bg: #fdfaf4;
+	--bg: #ffd7ce;
 	--ink: #003561;
 	--accent: #e65625;
-	--cell: 10rem;         /* Maximum width of a gallery cell */
+	--cell: 8rem;         /* Maximum width of a gallery cell */
 	--gap: 1.5rem;
 }
 
@@ -29,21 +29,40 @@ html, body {
 	max-width: 52rem;
 	margin: 0 auto;
 	/* Extra top/bottom room so the corner decorations do not hide the content too much */
-	padding: clamp(6rem, 22vw, 10rem) 1.25rem clamp(8rem, 30vw, 14rem);
+	padding: clamp(6rem, 22vw, 5rem) 1.25rem clamp(8rem, 30vw, 14rem);
 }
 
 .title {
-	margin: 0 0 2rem;
+	z-index: 40;
+	position: relative;
+	/* Shrink to the text width so "nos" can be aligned on its left edge */
+	width: fit-content;
+	margin: 0 auto 2rem;
+	text-shadow: #ffffff 1px 0 10px;
 	text-align: center;
 	font-family: 'Martin', serif;
 	font-weight: normal;
-	font-size: clamp(2.5rem, 11vw, 5rem);
+	font-size: clamp(2.5rem, 7vw, 5rem);
+	line-height: 1;
 	color: var(--accent);
+}
+
+/* Small word above the title. Sizes and offsets are in em,
+   so they follow the title size on every screen. */
+.title-sup {
+	display: block;
+	width: fit-content;
+	font-size: .6em;
+	margin-left: .9em;
+	margin-bottom: -.1em;
 }
 
 /* Gallery */
 
 .gallery {
+	/* Positioned so its z-index applies: residents stay in front of the decorations (z-index 10) */
+	position: relative;
+	z-index: 20;
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
@@ -69,6 +88,7 @@ html, body {
 }
 
 .resident-avatar {
+	z-index: 20;
 	border-color: #e65625;
 	border-style: solid;
 	border-width: 5px;
@@ -92,6 +112,7 @@ html, body {
 }
 
 .resident-name {
+	text-shadow: #ffffff 1px 0 10px;
 	font-family: 'Martin', serif;
 	font-size: clamp(1.3rem, 5vw, 1.7rem);
 	line-height: 1.1;
@@ -119,6 +140,10 @@ html, body {
    Negative offsets push the image partly outside the screen. */
 
 .decorations {
+	/* Shared width of herons.png and canards.png (same pixel size, so they scale identically).
+	   The water strip below is computed from it. */
+	--bottom-w: clamp(7rem, 50vw, 24rem);
+
 	position: fixed;
 	inset: 0;
 	z-index: 10;
@@ -134,39 +159,44 @@ html, body {
 }
 
 .deco-arbre {
-	--w: clamp(8rem, 30vw, 22rem);
+	--w: clamp(8rem, 50vw, 30rem);
 	top: 0;
 	left: 0;
-	transform: translate(-12%, -8%);
+	/* transform: translate(-12%, -8%); */
 }
 
 .deco-mouettes {
-	--w: clamp(7rem, 24vw, 18rem);
+	--w: clamp(8rem, 50vw, 30rem);
 	top: 0;
 	right: 0;
-	transform: translate(10%, 0);
+	/* transform: translate(10%, 0); */
 }
 
 .deco-herons {
-	--w: clamp(7rem, 22vw, 17rem);
+	--w: var(--bottom-w);
 	bottom: 0;
 	left: 0;
 }
 
-.deco-chouettes {
-	--w: clamp(9rem, 30vw, 24rem);
+.deco-canards {
+	--w: var(--bottom-w);
 	bottom: 0;
 	right: 0;
 }
 
-.deco-oie {
-	--w: clamp(6rem, 16vw, 12rem);
-	top: 30%;
+/* Blue strip joining the water at the bottom of herons.png and canards.png.
+   Height = water line of the lowest image (canards.png, ~18.7% of the image width).
+   Increase the factor to raise it, decrease it to lower it. */
+.deco-water {
+	position: absolute;
+	left: 0;
 	right: 0;
-	transform: translateX(35%);
+	bottom: 0;
+	height: calc(var(--bottom-w) * 0.22);
+	background: #8dbce1;
 }
 
 /* Phones: smaller decorations, and hide the ones that would cover the gallery */
-@media (max-width: 40rem) {
+/* @media (max-width: 40rem) {
 	.deco-oie { display: none; }
-}
+} */
