@@ -7,9 +7,17 @@
 #   bundle_unique=yes      (optional, with bundle: each item can be picked only once)
 #   bundle_exclude=yes     (optional, this item cannot be picked inside a bundle)
 #   unavailable=yes        (optional, the item is shown as no longer available)
-#   price=24.50
+#   price=24,50
+#
+# Only bash built-ins are used inside the loops: starting an external program
+# (tr, sed, awk...) is very slow on Windows, so none is launched per product.
 
 set -eu
+
+if [ "${BASH_VERSINFO[0]}" -lt 4 ]; then
+  echo "Error: bash 4 or newer is required (the bash shipped with Git for Windows is fine)" >&2
+  exit 1
+fi
 
 # Site folder (the one holding index.html and products/): first argument if given,
 # otherwise the parent of the folder containing this script
@@ -26,11 +34,46 @@ fi
 # A glob with no match expands to nothing instead of itself
 shopt -s nullglob
 
+# Results are returned through global variables: a $(...) would start a subshell
+escaped=""
 json_escape() {
-  printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'
+  escaped="${1//\\/\\\\}"
+  escaped="${escaped//\"/\\\"}"
 }
 
-# Sets meta_name, meta_name_en and meta_price from a key=value (or key: value) file
+is_yes() {
+  case "${1,,}" in
+    yes|true|1|oui) return 0 ;;
+  esac
+  return 1
+}
+
+# Sets price_json to a valid JSON number, or null when the price is missing or unreadable
+price_json="null"
+format_price() {
+  local price="${1//,/.}"
+  # Drop currency symbols, spaces and any other non-numeric characters
+  price="${price//[^0-9.]/}"
+  price_json="null"
+  if [ -z "$price" ] || [ "$price" = "." ]; then
+    return 0
+  fi
+
+  local whole="${price%%.*}"
+  local fraction=""
+  if [[ "$price" == *.* ]]; then
+    fraction="${price#*.}"
+    fraction="${fraction%%.*}"
+  fi
+  # Remove trailing zeros of the decimals, and leading zeros of the integer part
+  fraction="${fraction%"${fraction##*[!0]}"}"
+  price_json="$((10#${whole:-0}))"
+  if [ -n "$fraction" ]; then
+    price_json="$price_json.$fraction"
+  fi
+}
+
+# Sets the meta_* variables from a key=value (or key: value) file
 read_meta() {
   meta_name=""
   meta_name_en=""
@@ -46,8 +89,10 @@ read_meta() {
   while IFS= read -r line || [ -n "$line" ]; do
     # Tolerate Windows line endings
     line="${line%$'\r'}"
+    # Tolerate a UTF-8 BOM (added by some Windows editors) at the start of the file
+    line="${line#$'\xef\xbb\xbf'}"
     if [[ "$line" =~ $pattern ]]; then
-      key="$(printf '%s' "${BASH_REMATCH[1]}" | tr '[:upper:]' '[:lower:]')"
+      key="${BASH_REMATCH[1],,}"
       value="${BASH_REMATCH[2]}"
       # Trim trailing whitespace
       value="${value%"${value##*[![:space:]]}"}"
@@ -64,34 +109,24 @@ read_meta() {
   done < "$1"
 }
 
-# Prints a valid JSON number, or null when the price is missing or unreadable
-format_price() {
-  local price="${1//,/.}"
-  # Drop currency symbols, spaces and any other non-numeric characters
-  price="${price//[^0-9.]/}"
-  if [ -z "$price" ] || [ "$price" = "." ]; then
-    printf 'null'
-  else
-    awk -v value="$price" 'BEGIN { printf "%s", value + 0 }'
-  fi
-}
-
 categories_json=""
 category_separator=""
 
 for category_dir in "$PRODUCTS_DIR"/*/; do
-  category="$(basename "$category_dir")"
+  category="${category_dir%/}"
+  category="${category##*/}"
   items_json=""
   item_separator=""
 
   for file in "$category_dir"*; do
     [ -f "$file" ] || continue
-    case "$(printf '%s' "$file" | tr '[:upper:]' '[:lower:]')" in
+    lower_file="${file,,}"
+    case "$lower_file" in
       *.jpg|*.jpeg|*.png|*.webp|*.gif|*.avif) ;;
       *) continue ;;
     esac
 
-    file_name="$(basename "$file")"
+    file_name="${file##*/}"
     base_name="${file_name%.*}"
     meta_file="$category_dir$base_name.txt"
     read_meta "$meta_file"
@@ -103,35 +138,34 @@ for category_dir in "$PRODUCTS_DIR"/*/; do
     fi
 
     name="${meta_name:-$base_name}"
-    image_path="$PRODUCTS_DIR/$category/$file_name"
-
-    items_json="$items_json$item_separator"$'\n'"    {"$'\n'
-    items_json="$items_json      \"image\": \"$(json_escape "$image_path")\","$'\n'
-    items_json="$items_json      \"name\": \"$(json_escape "$name")\","$'\n'
+    item="    {"$'\n'
+    json_escape "$PRODUCTS_DIR/$category/$file_name"
+    item+="      \"image\": \"$escaped\","$'\n'
+    json_escape "$name"
+    item+="      \"name\": \"$escaped\","$'\n'
     if [ -n "$meta_name_en" ]; then
-      items_json="$items_json      \"name_en\": \"$(json_escape "$meta_name_en")\","$'\n'
+      json_escape "$meta_name_en"
+      item+="      \"name_en\": \"$escaped\","$'\n'
     fi
     if [[ "$meta_bundle" =~ ^[0-9]+$ ]] && [ "$((10#$meta_bundle))" -gt 0 ]; then
-      items_json="$items_json      \"bundle\": $((10#$meta_bundle)),"$'\n'
-      case "$(printf '%s' "$meta_bundle_unique" | tr '[:upper:]' '[:lower:]')" in
-        yes|true|1|oui) items_json="$items_json      \"bundle_unique\": true,"$'\n' ;;
-      esac
+      item+="      \"bundle\": $((10#$meta_bundle)),"$'\n'
+      if is_yes "$meta_bundle_unique"; then item+="      \"bundle_unique\": true,"$'\n'; fi
     fi
-    case "$(printf '%s' "$meta_bundle_exclude" | tr '[:upper:]' '[:lower:]')" in
-      yes|true|1|oui) items_json="$items_json      \"bundle_exclude\": true,"$'\n' ;;
-    esac
-    case "$(printf '%s' "$meta_unavailable" | tr '[:upper:]' '[:lower:]')" in
-      yes|true|1|oui) items_json="$items_json      \"unavailable\": true,"$'\n' ;;
-    esac
-    items_json="$items_json      \"price\": $(format_price "$meta_price")"$'\n'
-    items_json="$items_json    }"
+    if is_yes "$meta_bundle_exclude"; then item+="      \"bundle_exclude\": true,"$'\n'; fi
+    if is_yes "$meta_unavailable"; then item+="      \"unavailable\": true,"$'\n'; fi
+    format_price "$meta_price"
+    item+="      \"price\": $price_json"$'\n'
+    item+="    }"
+
+    items_json+="$item_separator"$'\n'"$item"
     item_separator=","
   done
 
+  json_escape "$category"
   if [ -z "$items_json" ]; then
-    categories_json="$categories_json$category_separator"$'\n'"  \"$(json_escape "$category")\": []"
+    categories_json+="$category_separator"$'\n'"  \"$escaped\": []"
   else
-    categories_json="$categories_json$category_separator"$'\n'"  \"$(json_escape "$category")\": [$items_json"$'\n'"  ]"
+    categories_json+="$category_separator"$'\n'"  \"$escaped\": [$items_json"$'\n'"  ]"
   fi
   category_separator=","
 done
