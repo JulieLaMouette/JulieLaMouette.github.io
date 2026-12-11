@@ -1,0 +1,54 @@
+{
+  "residents": [
+    {
+      "name": "Lils",
+      "url": "https://www.instagram.com/lils.tattoo_/",
+      "image": "avatars/lils.jpg"
+    },
+    {
+      "name": "Kiwee",
+      "url": "https://www.instagram.com/kiwee_tattoo/",
+      "image": "avatars/kiwee.jpg"
+    },
+    {
+      "name": "Alien Poeme",
+      "url": "https://www.instagram.com/alien_poeme/",
+      "image": "avatars/alien-poeme.jpg"
+    },
+    {
+      "name": "Ash 2 Pique",
+      "url": "https://www.instagram.com/ash2pique.ttt/",
+      "image": "avatars/ash2pique.jpg"
+    },
+    {
+      "name": "La Mouette rêveuse",
+      "url": "https://www.instagram.com/lamouette.reveuse/",
+      "image": "avatars/lamouette-reveuse.jpg"
+    },
+    {
+      "name": "Le Rat Doré",
+      "url": "https://www.instagram.com/leratdore/",
+      "image": "avatars/leratdore.jpg"
+    },
+    {
+      "name": "Pauline Fuchs",
+      "url": "https://www.instagram.com/paufuchs_/",
+      "image": "avatars/paufush_.jpg"
+    },
+    {
+      "name": "Utopianebula",
+      "url": "https://www.instagram.com/utopianebula/",
+      "image": "avatars/utopianebula.jpg"
+    },
+    {
+      "name": "Vilain Renarde",
+      "url": "https://www.instagram.com/vilain.renarde/",
+      "image": "avatars/vilain-renarde.jpg"
+    },
+    {
+      "name": "Silocybine",
+      "url": "https://www.instagram.com/silocybine_tattoo/",
+      "image": "avatars/silocybine.jpg"
+    }
+  ]
+}
