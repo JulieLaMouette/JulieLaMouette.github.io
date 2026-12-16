@@ -668,6 +668,10 @@ function buildFormData() {
     .forEach((key) => formData.delete(key));
   if (addressBlock) formData.set('Adresse', addressBlock);
   if (relayPhone) formData.set('Téléphone', relayPhone);
+
+  // E-mail subject built from the customer's name; the HTML value stays as a fallback
+  const fullName = `${String(formData.get('first_name') || '').trim()} ${String(formData.get('last_name') || '').trim()}`.trim();
+  if (fullName) formData.set('subject', `Commande ${fullName}`);
   return formData;
 }
 
