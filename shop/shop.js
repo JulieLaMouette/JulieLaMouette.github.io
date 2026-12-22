@@ -83,6 +83,7 @@ const addressElement = document.getElementById('address');
 let currentLanguage = detectLanguage();
 let catalog = null;
 let cart = loadCart();
+let ordersOpen = true;
 
 // ---------- Language ----------
 
@@ -209,6 +210,11 @@ async function loadProducts() {
   }
 }
 
+// While orders are closed, every product behaves as if it had unavailable=yes
+function isUnavailable(product) {
+  return !ordersOpen || Boolean(product.unavailable);
+}
+
 function renderCategories() {
   if (!catalog) return;
   document.querySelectorAll('[data-category]').forEach((section) => {
@@ -228,13 +234,13 @@ function renderCategory(section, products) {
   for (const product of products) {
     const name = productName(product);
     const card = document.createElement('article');
-    card.className = product.unavailable ? 'card unavailable' : 'card';
+    card.className = isUnavailable(product) ? 'card unavailable' : 'card';
 
     const thumb = document.createElement('button');
     thumb.type = 'button';
     thumb.className = 'thumb';
     // Clicking a bundle image opens the bundle picker instead of the enlarged image
-    const opensBundlePicker = Boolean(product.bundle) && !product.unavailable;
+    const opensBundlePicker = Boolean(product.bundle) && !isUnavailable(product);
     thumb.setAttribute('aria-label', `${opensBundlePicker ? text().addToCart : text().enlarge}: ${name}`);
     if (opensBundlePicker) thumb.style.cursor = 'pointer';
     const image = document.createElement('img');
@@ -276,7 +282,7 @@ function renderCategory(section, products) {
     });
 
     card.append(thumb, info);
-    if (product.unavailable) {
+    if (isUnavailable(product)) {
       const badge = document.createElement('span');
       badge.className = 'sold-badge';
       badge.textContent = text().unavailable;
@@ -302,7 +308,7 @@ function pickedTotal() {
 
 function openBundleDialog(product, category) {
   // Bundles cannot contain other bundles; items flagged bundle_exclude or unavailable are left out
-  const candidates = (catalog[category] || []).filter((item) => !item.bundle && !item.bundle_exclude && !item.unavailable);
+  const candidates = (catalog[category] || []).filter((item) => !item.bundle && !item.bundle_exclude && !isUnavailable(item));
   bundleSession = {
     product,
     candidates,
@@ -618,9 +624,11 @@ function renderOrderSummary() {
 // ---------- Orders open / closed ----------
 
 function setOrdersOpen(open) {
+  ordersOpen = open;
   if (ordersNotice) ordersNotice.hidden = open;
   orderForm.toggleAttribute('inert', !open);
   orderForm.classList.toggle('closed', !open);
+  renderCategories();
 }
 
 async function loadShopConfig() {
@@ -732,5 +740,5 @@ orderForm.addEventListener('submit', async (event) => {
 updateDeliveryFields();
 showTab(location.hash.slice(1));
 setLanguage(currentLanguage);
-loadProducts();
-loadShopConfig();
+// The config comes first so that products never appear orderable while orders are closed
+loadShopConfig().then(loadProducts);
