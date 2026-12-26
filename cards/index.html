@@ -41,12 +41,45 @@
           height: 100dvh;
         }
       }
+
+      #loading-bar {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: min(240px, 60vw);
+        height: 4px;
+        transform: translate(-50%, -50%);
+        border-radius: 2px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.15);
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+
+      #loading-bar.hidden {
+        opacity: 0;
+      }
+
+      #loading-fill {
+        width: 100%;
+        height: 100%;
+        transform: scaleX(0);
+        transform-origin: left;
+        background: #d5e4ea;
+        transition: transform 0.2s ease-out;
+      }
     </style>
   </head>
   <body>
     <canvas id="unity-canvas" width="1024" height="1024" tabindex="-1"></canvas>
+    <div id="loading-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="loading-fill"></div>
+    </div>
     <script src="Build/cards.loader.js"></script>
     <script>
+      const loadingBar = document.querySelector("#loading-bar");
+      const loadingFill = document.querySelector("#loading-fill");
+
       createUnityInstance(document.querySelector("#unity-canvas"), {
         dataUrl: "Build/cards.data",
         frameworkUrl: "Build/cards.framework.js",
@@ -55,7 +88,13 @@
         companyName: "SamsBackpack",
         productName: "Lilypad",
         productVersion: "0.1.1",
+      }, (progress) => {
+        loadingFill.style.transform = `scaleX(${progress})`;
+        loadingBar.setAttribute("aria-valuenow", Math.round(progress * 100));
+      }).then(() => {
+        loadingBar.classList.add("hidden");
       }).catch((message) => {
+        loadingBar.classList.add("hidden");
         alert(message);
       });
     </script>
